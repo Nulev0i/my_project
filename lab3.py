@@ -82,3 +82,18 @@ print("Дата и время:", now)
 print("Только дата:", now.date())
 print("Только время:", now.time())
 
+from datetime import date
+
+birthday = date(2005, 11, 5)
+today = date.today()
+
+days_lived = (today - birthday).days
+
+next_birthday = birthday.replace(year=today.year)
+if next_birthday < today:
+    next_birthday = birthday.replace(year=today.year + 1)
+
+days_left = (next_birthday - today).days
+
+print(f"Дней с рождения: {days_lived}")
+print(f"Дней до следующего дня рождения: {days_left}")

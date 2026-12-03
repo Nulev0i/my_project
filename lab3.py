@@ -68,8 +68,15 @@ from fractions import Fraction
 a = Fraction(3, 4)
 b = Fraction(5, 6)
 
-print(f"{a} + {b} = {a + b}")   # 3/4 + 5/6 = 19/12
-print(f"{a} - {b} = {a - b}")   # 3/4 - 5/6 = -1/12
-print(f"{a} * {b} = {a * b}")   # 3/4 * 5/6 = 5/8
-print(f"{a} / {b} = {a / b}")   # 3/4 / 5/6 = 9/10
+print(f"{a} + {b} = {a + b}")
+print(f"{a} - {b} = {a - b}")
+print(f"{a} * {b} = {a * b}")
+print(f"{a} / {b} = {a / b}")
 
+from datetime import datetime, date, time
+
+now = datetime.now()
+
+print("Дата и время:", now)
+print("Только дата:", now.date())
+print("Только время:", now.time())

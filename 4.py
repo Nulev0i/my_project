@@ -71,3 +71,9 @@ print(len(car1))
 print(car1 == car2)
 print(car1 + car2)
 print(car1 + bike)
+
+
+vehicles = [Transport("Generic", 50), Car("Toyota", 180, 5), Bike("Giant", 30, "mountain")]
+
+for v in vehicles:
+    v.move()

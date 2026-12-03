@@ -76,7 +76,9 @@ print(f"{a} / {b} = {a / b}")
 from datetime import datetime, date, time
 
 now = datetime.now()
+now = now.replace(microsecond=0)
 
 print("Дата и время:", now)
 print("Только дата:", now.date())
 print("Только время:", now.time())
+

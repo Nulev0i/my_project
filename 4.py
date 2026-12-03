@@ -35,3 +35,19 @@ class Bike(Transport):
 
     def __str__(self):
         return super().__str__() + f", Type: {self.type}"
+
+
+    # добавить внутрь класса Car:
+
+    def __len__(self):
+        return self.seats              # len(car) вернёт количество мест
+
+    def __eq__(self, other):
+        if isinstance(other, Car):
+            return self.speed == other.speed
+        return NotImplemented          # «не умею сравнивать с таким типом»
+
+    def __add__(self, other):
+        if isinstance(other, Car):
+            return self.speed + other.speed
+        return NotImplemented

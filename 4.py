@@ -25,20 +25,6 @@ class Car(Transport):
         return super().__str__() + f", Seats: {self.seats}"
 
 
-class Bike(Transport):
-    def __init__(self, brand, speed, bike_type):
-        super().__init__(brand, speed)
-        self.type = bike_type
-
-    def move(self):
-        print(f"Bike {self.brand} is cycling at {self.speed} km/h")
-
-    def __str__(self):
-        return super().__str__() + f", Type: {self.type}"
-
-
-    # добавить внутрь класса Car:
-
     def __len__(self):
         return self.seats              # len(car) вернёт количество мест
 
@@ -51,6 +37,19 @@ class Bike(Transport):
         if isinstance(other, Car):
             return self.speed + other.speed
         return NotImplemented
+
+class Bike(Transport):
+    def __init__(self, brand, speed, bike_type):
+        super().__init__(brand, speed)
+        self.type = bike_type
+
+    def move(self):
+        print(f"Bike {self.brand} is cycling at {self.speed} km/h")
+
+    def __str__(self):
+        return super().__str__() + f", Type: {self.type}"
+
+
 
 
 t = Transport("Generic", 50)
@@ -70,8 +69,10 @@ car1.honk()
 print(len(car1))
 print(car1 == car2)
 print(car1 + car2)
-print(car1 + bike)
-
+try:
+    print(car1 + bike)
+except TypeError as e:
+    print(f"TypeError: {e}")
 
 vehicles = [Transport("Generic", 50), Car("Toyota", 180, 5), Bike("Giant", 30, "mountain")]
 

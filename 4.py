@@ -51,3 +51,23 @@ class Bike(Transport):
         if isinstance(other, Car):
             return self.speed + other.speed
         return NotImplemented
+
+
+t = Transport("Generic", 50)
+car1 = Car("Toyota", 180, 5)
+car2 = Car("BMW", 220, 4)
+bike = Bike("Giant", 30, "mountain")
+
+print(t)
+print(car1)
+print(bike)
+
+t.move()
+car1.move()
+bike.move()
+car1.honk()
+
+print(len(car1))
+print(car1 == car2)
+print(car1 + car2)
+print(car1 + bike)

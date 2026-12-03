@@ -41,3 +41,24 @@ def fibonacci(n):
 for num in fibonacci(5):
     print(num)
 
+from decimal import Decimal, ROUND_HALF_UP
+
+def deposit_calculator():
+    p = Decimal(input("Начальная сумма (руб.): "))
+    r = Decimal(input("Годовая ставка (%): "))
+    t = Decimal(input("Срок (лет): "))
+
+    monthly_rate = r / (Decimal(12) * Decimal(100))
+    total = p * (Decimal(1) + monthly_rate) ** (Decimal(12) * t)
+    total = total.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+    profit = total - p
+
+    print(f"Итоговая сумма: {total} руб.")
+    print(f"Прибыль: {profit} руб.")
+
+deposit_calculator()
+# Начальная сумма (руб.): 100000
+# Годовая ставка (%): 7.5
+# Срок (лет): 3
+

@@ -97,3 +97,16 @@ days_left = (next_birthday - today).days
 
 print(f"Дней с рождения: {days_lived}")
 print(f"Дней до следующего дня рождения: {days_left}")
+
+
+from datetime import datetime
+
+MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня",
+          "июля", "августа", "сентября", "октября", "ноября", "декабря"]
+
+def format_date(dt):
+    return (f"Сегодня {dt.day} {MONTHS[dt.month - 1]} {dt.year} года, "
+            f"время: {dt.strftime('%H:%M')}")
+
+print(format_date(datetime(2026, 12, 3, 8, 30)))
+

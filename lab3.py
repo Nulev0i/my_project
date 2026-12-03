@@ -62,3 +62,14 @@ deposit_calculator()
 # Годовая ставка (%): 7.5
 # Срок (лет): 3
 
+
+from fractions import Fraction
+
+a = Fraction(3, 4)
+b = Fraction(5, 6)
+
+print(f"{a} + {b} = {a + b}")   # 3/4 + 5/6 = 19/12
+print(f"{a} - {b} = {a - b}")   # 3/4 - 5/6 = -1/12
+print(f"{a} * {b} = {a * b}")   # 3/4 * 5/6 = 5/8
+print(f"{a} / {b} = {a / b}")   # 3/4 / 5/6 = 9/10
+
